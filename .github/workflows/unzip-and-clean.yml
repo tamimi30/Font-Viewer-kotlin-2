@@ -1,0 +1,48 @@
+name: Unzip project.zip to repo root and remove zip
+
+on:
+  # هذا السطر يجعل التشغيل يدوياً فقط من واجهة GitHub Actions
+  workflow_dispatch:
+
+jobs:
+  unzip:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Ensure unzip is available
+        run: sudo apt-get update && sudo apt-get install -y unzip
+
+      - name: Check for project.zip and unzip to repo root
+        id: unzip
+        run: |
+          if [ -f project.zip ]; then
+            unzip -o project.zip -d .
+            rm -f project.zip
+            echo "unzipped=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "unzipped=false" >> "$GITHUB_OUTPUT"
+            echo "No project.zip found, skipping."
+          fi
+
+      - name: Show root files (debug)
+        run: ls -la
+
+      # الشرط يغني عن ملف .unzip_marker الذي كان يُلتزم به بالخطأ (git add قبل حذفه)
+      - name: Commit and push extracted files
+        if: steps.unzip.outputs.unzipped == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Unpack project.zip and remove archive (Manual Run)"
+            git push
+          fi
