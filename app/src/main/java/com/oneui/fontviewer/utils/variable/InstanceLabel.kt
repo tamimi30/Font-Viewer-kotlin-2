@@ -1,11 +1,11 @@
-package com.oneui.fontviewer.utils.variable;
+package com.oneui.fontviewer.utils.variable
 
 /**
  * مفاتيح أسماء القيم المسمّاة لمحاور الخط المتغير (Thin، Condensed، Italic ...).
- * الاسم المعروض نفسه (حسب لغة التطبيق) تحدده الواجهة عبر {@link InstanceLabelResolver}،
+ * الاسم المعروض نفسه (حسب لغة التطبيق) تحدده الواجهة عبر [InstanceLabelResolver]،
  * فتبقى أدوات قراءة الخط مستقلة عن موارد النصوص (R) وعن Context.
  */
-public enum InstanceLabel {
+enum class InstanceLabel {
     WEIGHT_THIN,
     WEIGHT_EXTRA_LIGHT,
     WEIGHT_LIGHT,
