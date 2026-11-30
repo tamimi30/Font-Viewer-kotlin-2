@@ -1,114 +1,99 @@
-package com.oneui.fontviewer.data.common.list;
+package com.oneui.fontviewer.data.common.list
 
-import android.content.Context;
-import android.util.Log;
+import android.content.Context
+import android.util.Log
 
 
-import io.reactivex.rxjava3.schedulers.Schedulers;
+import io.reactivex.rxjava3.schedulers.Schedulers
 
-import com.oneui.fontviewer.data.AppDataStore;
+import com.oneui.fontviewer.data.AppDataStore
 
-public class SortPreferenceManager {
+class SortPreferenceManager(context: Context) {
 
-    private static final String TAG = "SortPreferenceManager";
+    private val dataStore: AppDataStore = AppDataStore.getInstance(context)
 
-    public static final String LIST_TYPE_LOCAL     = "LOCAL";
-    public static final String LIST_TYPE_SYSTEM    = "SYSTEM";
-    public static final String LIST_TYPE_FAVORITES = "FAVORITES";
-
-    private final AppDataStore dataStore;
-
-    public SortPreferenceManager(Context context) {
-        this.dataStore = AppDataStore.getInstance(context);
-    }
-
-    public String loadSortTypeName(String listType) {
-        switch (listType) {
-            case LIST_TYPE_SYSTEM:
-                return dataStore.getSystemSortType().blockingFirst();
-            case LIST_TYPE_FAVORITES:
-                return dataStore.getFavoritesSortType().blockingFirst();
-            case LIST_TYPE_LOCAL:
-            default:
-                return dataStore.getSortType().blockingFirst();
+    fun loadSortTypeName(listType: String): String {
+        return when (listType) {
+            LIST_TYPE_SYSTEM -> dataStore.getSystemSortType().blockingFirst()
+            LIST_TYPE_FAVORITES -> dataStore.getFavoritesSortType().blockingFirst()
+            LIST_TYPE_LOCAL -> dataStore.getSortType().blockingFirst()
+            else -> dataStore.getSortType().blockingFirst()
         }
     }
 
-    public boolean loadSortAscending(String listType) {
-        switch (listType) {
-            case LIST_TYPE_SYSTEM:
-                return dataStore.getSystemSortAscending().blockingFirst();
-            case LIST_TYPE_FAVORITES:
-                return dataStore.getFavoritesSortAscending().blockingFirst();
-            case LIST_TYPE_LOCAL:
-            default:
-                return dataStore.getSortAscending().blockingFirst();
+    fun loadSortAscending(listType: String): Boolean {
+        return when (listType) {
+            LIST_TYPE_SYSTEM -> dataStore.getSystemSortAscending().blockingFirst()
+            LIST_TYPE_FAVORITES -> dataStore.getFavoritesSortAscending().blockingFirst()
+            LIST_TYPE_LOCAL -> dataStore.getSortAscending().blockingFirst()
+            else -> dataStore.getSortAscending().blockingFirst()
         }
     }
 
-    public void saveSortType(String listType, String sortTypeName) {
-        switch (listType) {
+    fun saveSortType(listType: String, sortTypeName: String) {
+        when (listType) {
 
-            case LIST_TYPE_SYSTEM:
+            LIST_TYPE_SYSTEM ->
                 dataStore.setSystemSortType(sortTypeName)
-                        .subscribeOn(Schedulers.io())
-                        .subscribe(
-                            prefs -> Log.d(TAG, "[SYSTEM] Saved sort type: " + sortTypeName),
-                            error -> Log.e(TAG, "[SYSTEM] Error saving sort type", error)
-                        );
-                break;
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(
+                        { _ -> Log.d(TAG, "[SYSTEM] Saved sort type: $sortTypeName") },
+                        { error -> Log.e(TAG, "[SYSTEM] Error saving sort type", error) }
+                    )
 
-            case LIST_TYPE_FAVORITES:
+            LIST_TYPE_FAVORITES ->
                 dataStore.setFavoritesSortType(sortTypeName)
-                        .subscribeOn(Schedulers.io())
-                        .subscribe(
-                            prefs -> Log.d(TAG, "[FAVORITES] Saved sort type: " + sortTypeName),
-                            error -> Log.e(TAG, "[FAVORITES] Error saving sort type", error)
-                        );
-                break;
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(
+                        { _ -> Log.d(TAG, "[FAVORITES] Saved sort type: $sortTypeName") },
+                        { error -> Log.e(TAG, "[FAVORITES] Error saving sort type", error) }
+                    )
 
-            case LIST_TYPE_LOCAL:
-            default:
+            else ->
                 dataStore.setSortType(sortTypeName)
-                        .subscribeOn(Schedulers.io())
-                        .subscribe(
-                            prefs -> Log.d(TAG, "[LOCAL] Saved sort type: " + sortTypeName),
-                            error -> Log.e(TAG, "[LOCAL] Error saving sort type", error)
-                        );
-                break;
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(
+                        { _ -> Log.d(TAG, "[LOCAL] Saved sort type: $sortTypeName") },
+                        { error -> Log.e(TAG, "[LOCAL] Error saving sort type", error) }
+                    )
         }
     }
 
-    public void saveSortAscending(String listType, boolean ascending) {
-        switch (listType) {
+    fun saveSortAscending(listType: String, ascending: Boolean) {
+        when (listType) {
 
-            case LIST_TYPE_SYSTEM:
+            LIST_TYPE_SYSTEM ->
                 dataStore.setSystemSortAscending(ascending)
-                        .subscribeOn(Schedulers.io())
-                        .subscribe(
-                            prefs -> Log.d(TAG, "[SYSTEM] Saved sort ascending: " + ascending),
-                            error -> Log.e(TAG, "[SYSTEM] Error saving sort ascending", error)
-                        );
-                break;
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(
+                        { _ -> Log.d(TAG, "[SYSTEM] Saved sort ascending: $ascending") },
+                        { error -> Log.e(TAG, "[SYSTEM] Error saving sort ascending", error) }
+                    )
 
-            case LIST_TYPE_FAVORITES:
+            LIST_TYPE_FAVORITES ->
                 dataStore.setFavoritesSortAscending(ascending)
-                        .subscribeOn(Schedulers.io())
-                        .subscribe(
-                            prefs -> Log.d(TAG, "[FAVORITES] Saved sort ascending: " + ascending),
-                            error -> Log.e(TAG, "[FAVORITES] Error saving sort ascending", error)
-                        );
-                break;
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(
+                        { _ -> Log.d(TAG, "[FAVORITES] Saved sort ascending: $ascending") },
+                        { error -> Log.e(TAG, "[FAVORITES] Error saving sort ascending", error) }
+                    )
 
-            case LIST_TYPE_LOCAL:
-            default:
+            else ->
                 dataStore.setSortAscending(ascending)
-                        .subscribeOn(Schedulers.io())
-                        .subscribe(
-                            prefs -> Log.d(TAG, "[LOCAL] Saved sort ascending: " + ascending),
-                            error -> Log.e(TAG, "[LOCAL] Error saving sort ascending", error)
-                        );
-                break;
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(
+                        { _ -> Log.d(TAG, "[LOCAL] Saved sort ascending: $ascending") },
+                        { error -> Log.e(TAG, "[LOCAL] Error saving sort ascending", error) }
+                    )
         }
+    }
+
+    companion object {
+
+        private const val TAG = "SortPreferenceManager"
+
+        const val LIST_TYPE_LOCAL     = "LOCAL"
+        const val LIST_TYPE_SYSTEM    = "SYSTEM"
+        const val LIST_TYPE_FAVORITES = "FAVORITES"
     }
 }
