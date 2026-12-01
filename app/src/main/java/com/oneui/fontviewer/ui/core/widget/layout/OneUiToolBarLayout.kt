@@ -665,7 +665,7 @@ open class OneUiToolBarLayout(context: Context, attrs: AttributeSet?) : LinearLa
      * To enable the voice input icon in the SearchView, please refer to the project wiki.
      * TODO: link to the wiki on how to use the voice input feature.
      */
-    fun showSearchMode() {
+    open fun showSearchMode() {
         mIsSearchMode = true
         if (mIsActionMode) dismissActionMode()
         mOnBackPressedCallback.isEnabled = true
@@ -701,7 +701,7 @@ open class OneUiToolBarLayout(context: Context, attrs: AttributeSet?) : LinearLa
      *
      * @see showSearchMode
      */
-    fun dismissSearchMode() {
+    open fun dismissSearchMode() {
         mSearchModeListener?.onSearchModeToggle(mSearchView, false)
         mIsSearchMode = false
 
@@ -775,7 +775,7 @@ open class OneUiToolBarLayout(context: Context, attrs: AttributeSet?) : LinearLa
      * @see setActionModeBottomMenu
      * @see setActionModeBottomMenuListener
      */
-    fun showActionMode() {
+    open fun showActionMode() {
         mIsActionMode = true
         if (mIsSearchMode) {
             animatedVisibility(mSearchToolbar, View.GONE)
@@ -821,7 +821,7 @@ open class OneUiToolBarLayout(context: Context, attrs: AttributeSet?) : LinearLa
      *
      * @see showActionMode
      */
-    fun dismissActionMode() {
+    open fun dismissActionMode() {
         mIsActionMode = false
         animatedVisibility(mActionModeToolbar, View.GONE)
         mBottomActionModeBar.visibility = View.GONE
